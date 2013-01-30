@@ -8,5 +8,7 @@ well as Python.
 
 - [[Features]]: The features Elpy provides in Emacs.
 - [[Installation]]: Detailed installation instructions.
+- [[Usage]]: User manual
 - [[Keybindings]]: Keybindings Elpy adds to the Python mode.
 - [[Backends]]: The Python modules Elpy uses to provide introspection.
+- [[Configuration]]: Some configuration possibilities.

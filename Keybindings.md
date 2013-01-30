@@ -1,96 +1,67 @@
-## Indentation and Filling
+## Editing
 
 ```
-TAB          Indent line or region, or complete
-RET          Newline without indentation
-C-j          Newline with indentation
-C-c <        Shift indentation of line or region left
-C-c >        Shift indentation of line or region right
-C-M-q        Re-indent the current expression
-M-q          Fill the current comment or string
+TAB         ac-trigger-key, indentation, etc.
+<backspace> python-indent-dedent-line-backspace
+<backtab>   python-indent-dedent-line
+C-c <       python-indent-shift-left
+C-c >       python-indent-shift-right
+C-c C-i     yasnippet-expand
+M-,         iedit-mode
 ```
 
-## Python Shell Interaction
-
-Emacs can run a Python interpreter in a separate buffer for
-interactive work.
+## Navigation
 
 ```
-C-c C-z      Switch to a Python interpreter
-
-C-M-x        Send the current class or function to the interpreter
-C-c C-c      Send the current region (if active) or buffer to the interpreter
+M-n, C-down elpy-forward-definition
+M-p, C-up   elpy-backward-definition
+M-a         elpy-nav-backward-statement
+M-e         elpy-nav-forward-statement
+M-.         elpy-goto-definition
+C-c C-f     find-file-in-project
+C-c C-j     idomenu
+C-c C-n     elpy-flymake-forward-error
+C-c C-p     elpy-flymake-backward-error
+C-c C-o     elpy-occur-definitions
+C-c C-q     elpy-show-defun
+C-c C-s     elpy-rgrep-symbol
 ```
 
-## Template Support
-
-Complete Yasnippet templates.
+## Interactive Shell
 
 ```
-C-c C-i      Expand Yasnippet template
-```
-
-## Virtual Environment Support
-
-Easily switch between virtual environments. You will need to restart
-any inferior Python shell or Pymacs interaction after switching a
-virtual environment.
-
-```
-C-c C-e      Create, activate or switch to a virtual environment
-C-u C-c C-e  Deactivate the current virtual environment
-```
-
-## Code Navigation
-
-Navigate quickly through your source file and project.
-
-```
-C-c C-j      Jump to a definition in the current buffer
-C-c C-o      Show an outline of definitions in the current buffer
-C-c C-f      Find a file in the current project
-C-c C-g C-d  Go to the definition of the function at point
-C-c C-g C-c  Find callers of the function at point
-C-c C-g C-i  Find implementations of the function at point
-C-c C-g C-g  Jump to the global variable used at point
-
-C-M-up       Move to the last opening paren
-M-a          Move one statement backwards
-M-e          Move one statement forwards
+C-c C-z     python-shell-switch-to-shell
+C-c C-c     elpy-shell-send-region-or-buffer
+C-M-x       python-shell-send-defun
 ```
 
 ## Documentation
 
-Browse documentation quickly, either from Python directly or from the
-web.
-
 ```
-C-c C-v      Run a python checking program (e.g. pyflakes)
-
-C-c C-d      Show documentation of the object at point
-C-c C-w C-s  Search the Python web documentation
-C-c C-w C-w  Browse the Python web documentation
+C-c C-d     elpy-doc
+C-c C-w     elpy-doc-websearch
 ```
 
-## Test running
-
-Run tests using nosetests with a quick keyboard command.
+## Code Quality
 
 ```
-C-c C-s      Run all tests
-C-c C-t m    Test the current module
-C-c C-t o    Test the current unit
+C-c C-t     elpy-test
+C-c C-v     elpy-check
 ```
 
-## Other Tweaks
+## Virtualenvs
 
-The following would overwrite keys that can get in the way when using
-auto-complete-mode. I found it's better to just get used to having
-a-c-mode around, but if it really annoys you, use these.
+```
+M-x virtulenv-workon
+```
 
-```Lisp
-(define-key ac-completing-map (kbd "<up>") nil)
-(define-key ac-completing-map (kbd "<down>") nil)
-(define-key ac-completing-map (kbd "RET") nil)
-(define-key ac-completing-map (kbd "<return>") nil)
+## Configuration
+
+```
+M-x elpy-clean-modeline
+M-x elpy-rpc-restart
+M-x elpy-set-backend
+M-x elpy-set-project-root
+M-x elpy-use-cpython (needs better name?)
+M-x elpy-use-ipython
 ```
