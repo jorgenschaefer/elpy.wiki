@@ -161,6 +161,14 @@ installation instructions), that will run both `pep8` and `pyflakes`
 for you. You can then jump to errors using `M-g n` and `M-g p`. These
 should be the same as flymake highlights in your buffer, though.
 
+# Refactoring
+
+When Rope is installed, Elpy can provide some refactoring options. Use
+`C-c C-r` to bring up a dialog that lets you select a refactoring
+action. This is context sensitive. You get different options depending
+on whether you are on a symbol or not, on an import statement or not,
+and on whether you have an active region.
+
 # Virtualenv
 
 Elpy integrates with virtualenv. `M-x virtualenv-workon` will ask for
