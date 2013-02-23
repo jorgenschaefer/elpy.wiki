@@ -6,7 +6,7 @@ Elpy requires Emacs 24.
 
 The easiest way to get Elpy is to install it from the Marmalade
 package archive. Simply add the following to your `.emacs` file, or
-just evaluated it in your `*scratch*` buffer for one-time use:
+just evaluate it in your `*scratch*` buffer for one-time use:
 
 ```Lisp
 (add-to-list 'package-archives
