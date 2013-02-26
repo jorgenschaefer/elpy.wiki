@@ -13,3 +13,8 @@ well as Python.
 - [[Keybindings]]: Keybindings Elpy adds to the Python mode.
 - [[Backends]]: The Python modules Elpy uses to provide introspection.
 - [[Configuration]]: Some configuration possibilities.
+
+## Python 3
+
+elpy is tested and should work with Python 3. Please note that the
+Rope package for Python 3 on PyPI is called `rope_py3k`, not `rope`.
