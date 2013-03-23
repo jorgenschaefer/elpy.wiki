@@ -13,8 +13,9 @@ just evaluate it in your `*scratch*` buffer for one-time use:
              '("marmalade" . "http://marmalade-repo.org/packages/"))
 ```
 
-Once this is evaluated, you should be able to run `M-x package-install
-RET elpy RET`.
+Then run `M-x package-refresh-contents` to load the contents of the
+new repository. Once this is done, you should be able to run `M-x
+package-install RET elpy RET`.
 
 To use elpy, just add the following to your `.emacs`:
 
