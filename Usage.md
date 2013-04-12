@@ -155,11 +155,9 @@ project, giving you a buffer with the output. If you are in your test
 file, `C-u C-c C-t` will run nosetest only on the current test, while
 `C-u C-u C-c C-t` will run nose on the current file.
 
-`C-c C-v` will run a code checker on the current buffer. If you use
-the `python-check.sh` program that comes with Elpy (as per
-installation instructions), that will run both `pep8` and `pyflakes`
-for you. You can then jump to errors using `M-g n` and `M-g p`. These
-should be the same as flymake highlights in your buffer, though.
+`C-c C-v` will run a code checker on the current buffer. You can then
+jump to errors using `M-g n` and `M-g p`. These should be the same as
+flymake highlights in your buffer, though.
 
 # Refactoring
 

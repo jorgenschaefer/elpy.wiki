@@ -6,7 +6,6 @@ A basic configuration with all options enabled would look like this:
 
 ```Lisp
 (when (require 'elpy nil t)
-  (setq python-check-command "python-check.sh")
   (elpy-enable)
   (elpy-clean-modeline))
 ```
