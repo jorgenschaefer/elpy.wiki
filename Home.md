@@ -13,6 +13,7 @@ well as Python.
 - [[Keybindings]]: Keybindings Elpy adds to the Python mode.
 - [[Backends]]: The Python modules Elpy uses to provide introspection.
 - [[Configuration]]: Some configuration possibilities.
+- [[FAQ]]: Frequently Asked Questions
 
 ## Python 3
 
