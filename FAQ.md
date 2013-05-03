@@ -14,3 +14,8 @@ If you are using Rope, make sure you have version 0.9.4 installed.
 slightly more complete completion results, while Jedi was faster,
 especially for larger projects. Your personal experience can vary.
 There is no reason not to try both and see which works better for you.
+
+## Q: Why do I get some weird errors about functions not defined?
+
+**A:** Make sure you are using the `python.el` that comes with Emacs
+24, and not `python-mode.el` or other such Python modes.
