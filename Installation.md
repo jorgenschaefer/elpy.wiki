@@ -53,10 +53,3 @@ install either one:
 pip install rope
 pip install jedi
 ```
-
-To use the syntax highlighting capabilities, install two more
-packages:
-
-```
-pip install pyflakes pep8
-```
