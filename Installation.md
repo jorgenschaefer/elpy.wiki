@@ -46,7 +46,7 @@ First, you need the `elpy` package itself:
 pip install elpy
 ```
 
-This should also install `flake8`. If it doesn’t, install mit
+This should also install `flake8`. If it doesn’t, install it
 manually.
 
 Then you need to decide on whether you want to use rope or jedi, and
