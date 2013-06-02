@@ -122,8 +122,7 @@ speedbar` to achieve that.
 Finally, you can use `C-c C-s` to search for the symbol at point in
 your whole directory. It will open a new window from which you can
 quickly jump to the matches. If you pass a prefix argument using `C-u
-C-c C-s`, the new window will only display definitions, not all
-occurrences.
+C-c C-s`, it will prompt for a string to search for.
 
 # Interactive Shell
 
