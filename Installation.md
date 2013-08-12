@@ -9,6 +9,7 @@ package archive. Simply add the following to your `.emacs` file, or
 just evaluate it in your `*scratch*` buffer for one-time use:
 
 ```Lisp
+(require 'package)
 (add-to-list 'package-archives
              '("marmalade" . "http://marmalade-repo.org/packages/"))
 ```
