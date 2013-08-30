@@ -7,7 +7,7 @@ TAB         ac-trigger-key, indentation, etc.
 C-c <       python-indent-shift-left
 C-c >       python-indent-shift-right
 C-c C-i     yasnippet-expand
-M-,         iedit-mode
+C-;         iedit-mode
 ```
 
 ## Navigation
