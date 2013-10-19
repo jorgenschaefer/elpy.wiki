@@ -19,3 +19,8 @@ There is no reason not to try both and see which works better for you.
 
 **A:** Make sure you are using the `python.el` that comes with Emacs
 24, and not `python-mode.el` or other such Python modes.
+
+## Q: Can I tell elpy not to load one of the minor modes it enables by default?
+
+**A:** You can simply remove the appropriate symbol from
+`elpy-default-minor-mode`.
