@@ -30,8 +30,8 @@ When you have both rope and jedi installed you may want to use jedi
 for auto-completion but still leave rope installed for it's
 refactoring support.  However by default elpy will pick rope as
 backend requiring you to type `M-x elpy-set-backend jedi` every time.
-You can permanently prefer jedi using a hook instead:
+You can permanently prefer jedi by setting `elpy-rpc-backend` in your `.emacs`:
 
-```Lisp
-(add-hook 'elpy-mode-hook (lambda () (elpy-set-backend "jedi")))
+```
+(setq elpy-rpc-backend "jedi")
 ```
