@@ -1,4 +1,83 @@
-## New in elpy 0.8
+## New in Elpy 1.2.1
+
+Bugfix release.
+
+- The refactoring was not ported to the new asynchronous API,
+  resulting in an error when refactoring was attempted.
+- The project root now always returns a directory. Too many parts of
+  elpy relies on this. If the project root turns out to be your home
+  directory, elpy will warn you about it.
+- Elpy now works correctly with Emacs 24.2. There were some
+  compatibility functions missing.
+- Blocking RPC calls now do not block for one second even if there is
+  process output.
+
+## New in Elpy 1.2
+
+- Elpy now uses asynchronous RPC. This means that Emacs should not
+  freeze anymore while eldoc or auto-complete functions run.
+- `elpy-shell-send-region-or-buffer` will now remove common
+  indentation of the region, making it possible to easily send parts
+  of an if statement or function body without manually adjusting the
+  indentation.
+- The Python package depends on `flake8`, and will also try to be
+  smarter when detecting `flake8` for on-the-fly checking.
+- `elpy-check` can be run with a prefix argument to check the whole
+  project, instead of only the current file.
+- `elpy-rgrep-symbol` now ignores a few common directories (`.tox`,
+  `build`, `dist`).
+- When using the rope backend, Elpy will not create the `.ropeproject`
+  folders anymore. This should keep projects a lot cleaner.
+
+## New in Elpy 1.1
+
+- Elpy now always uses the root directory of the package as the
+  project root; this should avoid some confusion and improve
+  auto-completion suggestions
+- `elpy-shell-send-region-or-buffer` now accepts a prefix argument to
+  run code wrapped behind `if __name__ == '__main__'`, which is
+  ignored by default
+- `elpy-project-root` is now a safe local variable and can be set from
+  file variables
+- Elpy now supports project-specific RPC processes, see
+  `elpy-rpc-project-specific` for how to use this
+- `M-*` now works to go back where you came from after a `M-.`
+- Elpy now ships with a few dedicated snippets for YASnippet
+- Support and require Jedi 0.6.0
+
+## New in Elpy 1.0
+
+- Version 0.9 was a release candidate, so this release focused on bug
+  fixes instead of new features.
+- `elpy-enable` now takes an optional argument that skips variable
+  initialization for those users who prefer their own defaults for
+  other modes.
+- `python-check.sh` has been removed from Elpy, as the flake8 tool from
+  pypi does everything it does, only better.
+- Elpy will now start the helper subprocess in the root directory,
+  avoiding accidental Python path clobbering.
+
+## New in Elpy 0.9
+
+- Elpy now officially support Python 2.6, 2.7 and 3.3 on Emacs 24.2
+  and 24.3, with continuous integration tests thanks to
+  [Travis CI](https://travis-ci.org/).
+- Extended support for Pydoc. `C-u C-c C-d` will now prompt for an
+  auto-completed symbol to run Pydoc on. The pydoc output will be
+  formatted and placed in a help buffer for easy review.
+- Refactoring support is back. `C-c C-r` will pop up a refactoring
+  wizard offering various refactoring options. Most of them depend on
+  the presence of Rope, though, even if Jedi is used as a completion
+  backend.
+- The Rope backend has been extended to provide completions for
+  modules in an import clause.
+- New refactoring option: Add missing imports. This will search for
+  undefined symbols in the current file and automatically add
+  appropriate imports.
+- `C-c C-c (elpy-rgrep-symbol)` now prompts for a regexp when a prefix
+  argument is given instead of using the symbol at point.
+
+## New in Elpy 0.8
 
 ### Python Backend Rewrite
 
