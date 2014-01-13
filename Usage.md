@@ -50,10 +50,10 @@ full power of this little helper.
 
 ## Simultaneous Editing
 
-`M-,` on any symbol will start `iedit-mode`. This mode will select all
+`C-;` on any symbol will start `iedit-mode`. This mode will select all
 occurrences of this string in the current buffer. Then, editing any of
 those occurrences will edit all others as well. This is a handy tool
-for refactoring. `M-,` again leaves the mode.
+for refactoring. `C-;` again leaves the mode.
 
 You can select any string you like if you have a region active when
 entering `iedit-mode`. You can combine it with narrowing (`C-x n n`
