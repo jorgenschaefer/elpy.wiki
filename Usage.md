@@ -31,7 +31,7 @@ highlight lines with errors for you.
 # Editing Helpers
 
 When editing code, most of the normal editing commands of Emacs keep
-working. In addition, `TAB` and `backspace` at the beginning of a like
+working. In addition, `TAB` and `backspace` at the beginning of a line
 are indentation-aware and indent and dedent the line. You can also
 shift the region left or right using the `C-c <` and `C-c >` keys.
 
