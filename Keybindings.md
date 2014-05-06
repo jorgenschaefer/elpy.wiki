@@ -52,7 +52,7 @@ C-c C-v     elpy-check
 ## Virtualenvs
 
 ```
-M-x virtualenv-workon
+M-x pyvenv-workon
 ```
 
 ## Configuration
