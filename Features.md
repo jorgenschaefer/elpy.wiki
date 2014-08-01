@@ -1,6 +1,6 @@
 # Features
 
-- **Code completion (using auto-complete and rope or jedi):**
+- **Code completion (using company-mode and rope or jedi):**
   Emacs will suggest completions as you type and, after a short
   delay, pop up a select box with proposed completions, including
   docstrings for those completions when available.
@@ -26,12 +26,9 @@
   powerful refactoring options on symbols, modules, or regions.
 - **On-the-fly checks (using flymake):**
   Highlight errors in your code while you edit it.
-- **Virtualenv support (using virtualenv):**
+- **Virtualenv support (using pyvenv):**
   Activate or switch between virtualenvs with a single keystroke (`C-c
   C-e`).
-- **Test running (using nose)**
+- **Test running**
   Run all your tests, the tests for the current module or just the
-  current unit with a simple keystroke.
-- **Easy IPython support for those who use it:**
-  Use IPython instead of the normal interpreter by just adding a
-  single statement to your configuration file.
+  current unit with a single keystroke.

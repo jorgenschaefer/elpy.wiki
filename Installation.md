@@ -4,9 +4,9 @@
 
 Elpy requires Emacs 24.
 
-The easiest way to get Elpy is to install it from the Marmalade
-package archive. Simply add the following to your `.emacs` file, or
-just evaluate it in your `*scratch*` buffer for one-time use:
+The easiest way to get Elpy is to install it via package.el. Simply
+add the following to your `.emacs` file, or just evaluate it in your
+`*scratch*` buffer for one-time use:
 
 ```Lisp
 (require 'package)
@@ -41,14 +41,11 @@ annoying, also add:
 
 ## Python side
 
-First, you need the `elpy` package itself:
+For syntax checking, you need the flake8 tool:
 
 ```
-pip install elpy
+pip install flake8
 ```
-
-This should also install `flake8`. If it doesn’t, install it
-manually.
 
 Then you need to decide on whether you want to use rope or jedi, and
 install either one:
@@ -57,3 +54,5 @@ install either one:
 pip install rope
 pip install jedi
 ```
+
+If you are using Python 3 and want to use Rope, install the `rope_py3k` package, not `rope`.

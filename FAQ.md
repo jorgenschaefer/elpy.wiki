@@ -10,10 +10,19 @@ If you are using Rope, make sure you have version 0.9.4 installed.
 
 ## Q: Should I use Rope or Jedi?
 
-**A:** This is mostly a matter of personal taste. I found Rope to give
-slightly more complete completion results, while Jedi was faster,
-especially for larger projects. Your personal experience can vary.
-There is no reason not to try both and see which works better for you.
+**A:** This is mostly a matter of personal taste.
+
+Rope really is a refactoring library and only provides code completion
+and introspection as a side effect. This means it tends to be a bit
+more strict about code formatting, but knows more about the code, too.
+
+Jedi is a dedicated code completion and introspection library, making
+it very suitable for the task but sometimes providing fewer results.
+
+I found Rope to give slightly more complete completion results, while
+Jedi was faster, especially for larger projects. Your personal
+experience can vary. There is no reason not to try both and see which
+works better for you.
 
 ## Q: Why do I get some weird errors about functions not defined?
 
