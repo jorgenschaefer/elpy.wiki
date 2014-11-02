@@ -33,3 +33,20 @@ works better for you.
 
 **A:** You can simply remove the appropriate symbol from
 `elpy-default-minor-mode`.
+
+## Q: How do I make Elpy work well with org-mode?
+
+**A:** You can try the following customization by @mankoff:
+
+```Lisp
+(setq python-shell-interpreter "ipython"
+      python-shell-interpreter-args "--pylab=osx --pdb --nosep --classic"
+      python-shell-prompt-regexp ">>> "
+      python-shell-prompt-output-regexp ""
+      python-shell-completion-setup-code "from IPython.core.completerlib import module_completion"
+      python-shell-completion-module-string-code "';'.join(module_completion('''%s'''))\n"
+      python-shell-completion-string-code "';'.join(get_ipython().Completer.all_completions('''%s'''))\n"
+      )
+```
+
+See #191 for a discussion and background.
