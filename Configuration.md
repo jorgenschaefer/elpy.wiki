@@ -6,8 +6,7 @@ A basic configuration with all options enabled would look like this:
 
 ```Lisp
 (when (require 'elpy nil t)
-  (elpy-enable)
-  (elpy-clean-modeline))
+  (elpy-enable))
 ```
 
 # Elpy Config
