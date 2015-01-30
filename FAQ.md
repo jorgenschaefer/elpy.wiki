@@ -50,3 +50,11 @@ works better for you.
 ```
 
 See #191 for a discussion and background.
+
+## Q: Can I get documentation as pop-ups next to the completion pop-up?
+
+**A:** Not by default with company-mode, but there’s expez’ excellent
+[company-quickhelp][] package you can install for this feature. It’s
+available from MELPA.
+
+[company-quickhelp]: https://github.com/expez/company-quickhelp
