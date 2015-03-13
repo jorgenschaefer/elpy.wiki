@@ -58,3 +58,23 @@ See #191 for a discussion and background.
 available from MELPA.
 
 [company-quickhelp]: https://github.com/expez/company-quickhelp
+
+## Q: How to solve company, yasnippet conflicts?
+
+**A:** Add this snippet to your emacs configuration to avoid that.
+
+```Lisp
+(defun company-yasnippet-or-completion ()
+  "Solve company yasnippet conflicts."
+  (interactive)
+  (let ((yas-fallback-behavior
+         (apply 'company-complete-common nil)))
+    (yas-expand)))
+
+(add-hook 'company-mode-hook
+          (lambda ()
+            (substitute-key-definition
+             'company-complete-common
+             'company-yasnippet-or-completion
+             company-active-map)))
+```
