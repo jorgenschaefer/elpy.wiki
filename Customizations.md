@@ -6,7 +6,7 @@ You may sometimes find when you try to navigate to a function/class definition w
 
 ```Lisp
 (defun elpy-goto-definition-or-rgrep ()
-  "Go to the definition of the symbol at point, if found. Otherwise, run `elpy-rgrep-symbol'.
+  "Go to the definition of the symbol at point, if found. Otherwise, run `elpy-rgrep-symbol'."
     (interactive)
     (ring-insert find-tag-marker-ring (point-marker))
     (condition-case nil (elpy-goto-definition)
