@@ -47,12 +47,21 @@ For syntax checking, you need the flake8 tool:
 pip install flake8
 ```
 
-Then you need to decide on whether you want to use rope or jedi, and
-install either one:
+For auto-completion features you need to decide on whether you want to use 'rope' or 'jedi', and
+install either one:  
+_(installation of jedi is preferred based on [this issue](https://github.com/jorgenschaefer/elpy/issues/702))_
 
 ```
-pip install rope
 pip install jedi
 ```
 
-If you are using Python 3 and want to use Rope, install the `rope_py3k` package, not `rope`.
+or if you are using Python 2.x **and** have reasons to prefer rope
+
+```
+pip install rope
+```
+
+If you are using Python 3 **and** want to use Rope, install the `rope_py3k` package, not `rope`.
+```
+pip install rope_py3k
+```
