@@ -89,6 +89,14 @@ available from MELPA.
 
     rm -rf ~/.emacs.d/elpa/elpy*
 
+Install dependencies
+
+    (package-install 'company)
+    (package-install 'yasnippet)
+    (package-install 'pyvenv)
+    (package-install 'highlight-indentation)
+    (package-install 'find-file-in-project)
+
 Get latest code from github
 
     mkdir ~/Projects
