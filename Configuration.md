@@ -30,3 +30,13 @@ elpy uses flake8 for syntax checking. This is a wrapper around pep8, PyFlake and
 [flake8]
 max-line-length = 99
 ```
+# Using a virtualenv
+
+There are two options. Suppose that you have a virtualenv folder located at /home/user/myenv. You can either edit the `~/.emacs` file and add the following lines to load it:
+```
+(elpy-enable)
+(pyvenv-activate "/home/user/myenv")
+```
+Or `M-x` and run elpy-config. Navigate to Pyvenv > Pyvenv Activate and then type `/home/user/myenv` into the field pyvenv-activate. Go back to Elpy Configuration buffer and C-x to save your setting.
+
+The virtual environment myenv will be loaded automatically the next time you start Emacs.
