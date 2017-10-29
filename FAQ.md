@@ -24,6 +24,8 @@ Jedi was faster, especially for larger projects. Your personal
 experience can vary. There is no reason not to try both and see which
 works better for you.
 
+Jedi can work with the new `xref` feature of Emacs; Rope cannot.
+
 ## Q: Why do I get some weird errors about functions not defined?
 
 **A:** Make sure you are using the `python.el` that comes with Emacs
