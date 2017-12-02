@@ -11,7 +11,7 @@ add the following to your `.emacs` file, or just evaluate it in your
 ```Lisp
 (require 'package)
 (add-to-list 'package-archives
-             '("elpy" . "http://jorgenschaefer.github.io/packages/"))
+             '("melpa-stable" . "https://stable.melpa.org/packages/"))
 ```
 
 Then run `M-x package-refresh-contents` to load the contents of the
