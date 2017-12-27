@@ -114,3 +114,8 @@ Add the following to your ~/.emacs.d/init.el or ~/.emacs:
     (elpy-enable)
 
 To update, run `git pull --rebase`, `M-x load-library RET elpy RET` and `M-x elpy-rpc-reload`.
+
+## Q: How do I use `pdb` with Elpy?
+**A:** By default the command when running `M-x pdb` is incorrect. In order for it to successfully use your python version (whether virtualenv or system) you need to override the following variable like so:
+
+    (setq gud-pdb-command-name "python -m pdb")
