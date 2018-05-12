@@ -1,5 +1,13 @@
 # Customizations
 
+## Use flycheck instead of flymake
+
+```Lisp
+(when (require 'flycheck nil t)
+  (setq elpy-modules (delq 'elpy-module-flymake elpy-modules))
+  (add-hook 'elpy-mode-hook 'flycheck-mode))
+```
+
 ## An alternative to `elpy-goto-definition`
 
 You may sometimes find when you try to navigate to a function/class definition with [`elpy-goto-definition`](http://elpy.readthedocs.org/en/latest/ide.html#command-elpy-goto-definition) (`M-.`), that instead of jumping to the definition, you get the message "No definition found". If you see this error often (because of the nature of the code you work on), you can use the following function instead of/in addition to `elpy-goto-definition`: 
