@@ -39,3 +39,26 @@ This function will try to find the definition of the symbol at point using `elpy
 ```Lisp
 (define-key elpy-mode-map (kbd "M-.") 'elpy-goto-definition-or-rgrep)
 ```
+
+## Enable full font locking of inputs in the python shell
+
+```elisp
+(advice-add 'elpy-shell--insert-and-font-lock
+            :around (lambda (f string face &optional no-font-lock)
+                      (if (not (eq face 'comint-highlight-input))
+                          (funcall f string face no-font-lock)
+                        (funcall f string face t)
+                        (python-shell-font-lock-post-command-hook))))
+
+(advice-add 'comint-send-input
+            :around (lambda (f &rest args)
+                      (when (eq major-mode 'inferior-python-mode)
+                        (cl-letf ((g (symbol-function 'add-text-properties))
+                                  ((symbol-function 'add-text-properties)
+                                   (lambda (start end properties &optional object)
+                                     (unless (eq (nth 3 properties) 'comint-highlight-input)
+                                       (funcall g start end properties object)))))
+                          (apply f args)))))
+```
+
+See details in https://github.com/jorgenschaefer/elpy/issues/1428 and https://debbugs.gnu.org/cgi/bugreport.cgi?bug=32344.
