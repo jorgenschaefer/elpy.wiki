@@ -8,6 +8,19 @@
   (add-hook 'elpy-mode-hook 'flycheck-mode))
 ```
 
+## Enable emacs 26 flymake indicators in an otherwise light modeline
+
+```elisp
+(setq elpy-remove-modeline-lighter t)
+
+(advice-add 'elpy-modules-remove-modeline-lighter
+            :around (lambda (fun &rest args)
+                      (unless (eq (car args) 'flymake-mode)
+                        (apply fun args))))
+```
+
+See also https://github.com/jorgenschaefer/elpy/issues/1422
+
 ## An alternative to `elpy-goto-definition`
 
 You may sometimes find when you try to navigate to a function/class definition with [`elpy-goto-definition`](http://elpy.readthedocs.org/en/latest/ide.html#command-elpy-goto-definition) (`M-.`), that instead of jumping to the definition, you get the message "No definition found". If you see this error often (because of the nature of the code you work on), you can use the following function instead of/in addition to `elpy-goto-definition`: 
