@@ -49,6 +49,7 @@ This function will try to find the definition of the symbol at point using `elpy
                           (funcall f string face no-font-lock)
                         (funcall f string face t)
                         (python-shell-font-lock-post-command-hook))))
+
 (advice-add 'comint-send-input
             :around (lambda (f &rest args)
                       (if (eq major-mode 'inferior-python-mode)
