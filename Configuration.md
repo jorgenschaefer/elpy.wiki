@@ -13,15 +13,6 @@ A basic configuration with all options enabled would look like this:
 
 Elpy uses Emacs’ built-in customization interface. Just run `M-x elpy-config` to configure it.
 
-# Configuring the backend
-
-When you have both rope and jedi installed you may want to use jedi for auto completion but still leave rope installed for it's refactoring support. However by default elpy will pick rope as backend. You can permanently prefer jedi by setting `elpy-rpc-backend` in your `.emacs`:
-
-```
-(setq elpy-rpc-backend "jedi")
-```
-
-
 # Configuring the syntax checker (flake8)
 
 elpy uses flake8 for syntax checking. This is a wrapper around pep8, PyFlake and Ned Batchelder’s McCabe script.  You can change the flake8 settings globally by editing its config file.  For windows the filename is `~/.flake8` and all other operating systems it is `~/.config/flake8`.  The flake8 config options are located in the flake8 docs [here](http://flake8.readthedocs.org/en/latest/config.html#global).  As an example, you can change the max default line length from 79 to 99 on linux by `C-x C-f`  `~/.config/flake8` then edit the config file to be:
