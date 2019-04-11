@@ -8,6 +8,43 @@ A basic configuration with all options enabled would look like this:
 (when (require 'elpy nil t)
   (elpy-enable))
 ```
+## Lazy loading
+
+The default configuration asserts that elpy package loads in every emacs begin. This does not represent a problem for emacs-server users. On the other hand, some users prefer to use autoload in order to load packages only when they are needed, so the emacs startup time is not affected always by the elpy loading delay.
+
+`elpy-enable` defines some hooks that need to be run before the `python-mode` is loaded, so the command shouldn't be executed in the `python-mode-hook` because in that moment the other hooks may have already executed.
+
+For those use cases it is recommended the following configuration thanks to @galaunay:
+
+```
+(defun enable-elpy-once ()
+  (elpy-enable)
+  (advice-remove 'python-mode 'enable-elpy-once))
+(advice-add 'python-mode :before 'enable-elpy-once)
+```
+
+## use-package configuration
+
+[use-package](https://github.com/jwiegley/use-package) is a very popular package that allows to use other peoples' configurations, group al package's configuration in a single place, autoload packages with (hooks, bind-keys, commands). A recommended configuration for elpy with use-packages may be:
+
+```
+(use-package elpy 
+  :ensure t
+  :defer
+  :init
+  (defun enable-elpy-once ()
+    (elpy-enable)
+    (advice-remove 'python-mode 'enable-elpy-once))
+  (advice-add 'python-mode :before 'enable-elpy-once)
+  :config
+  (setq python-shell-interpreter "jupyter"
+	python-shell-interpreter-args "console --simple-prompt"
+	python-shell-prompt-detect-failure-warning nil
+	elpy-rpc-python-command "python3"
+	python-check-command "pyflakes"
+	flycheck-python-flake8-executable "flake8")
+  (add-to-list 'python-shell-completion-native-disabled-interpreters "jupyter"))
+```
 
 # Elpy Config
 
