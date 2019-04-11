@@ -30,20 +30,12 @@ For those use cases it is recommended the following configuration thanks to @gal
 ```
 (use-package elpy 
   :ensure t
-  :defer
+  :defer t
   :init
   (defun enable-elpy-once ()
     (elpy-enable)
     (advice-remove 'python-mode 'enable-elpy-once))
-  (advice-add 'python-mode :before 'enable-elpy-once)
-  :config
-  (setq python-shell-interpreter "jupyter"
-	python-shell-interpreter-args "console --simple-prompt"
-	python-shell-prompt-detect-failure-warning nil
-	elpy-rpc-python-command "python3"
-	python-check-command "pyflakes"
-	flycheck-python-flake8-executable "flake8")
-  (add-to-list 'python-shell-completion-native-disabled-interpreters "jupyter"))
+  (advice-add 'python-mode :before 'enable-elpy-once))
 ```
 
 # Elpy Config
