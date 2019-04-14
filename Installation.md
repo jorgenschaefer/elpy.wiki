@@ -8,7 +8,7 @@ The easiest way to get Elpy is to install it via package.el. Simply
 add the following to your `.emacs` file, or just evaluate it in your
 `*scratch*` buffer for one-time use:
 
-```Lisp
+```elisp
 (require 'package)
 (add-to-list 'package-archives
              '("melpa-stable" . "https://stable.melpa.org/packages/"))
@@ -20,24 +20,17 @@ package-install RET elpy RET`.
 
 To use elpy, just add the following to your `.emacs`:
 
-```Lisp
+```elisp
 (package-initialize)
 (elpy-enable)
 ```
 
-If you want to use IPython (make sure it's installed), add:
-
+Depending on the modules you are using, `(elpy-enable)` can significantly slow down your startup time.
+To defer Elpy loading to the first python buffer opening, use the following instead:
+```elisp
+(package-initialize)
+(advice-add 'python-mode :before 'elpy-enable)
 ```
-(elpy-use-ipython)
-```
-
-If you find the (Python Elpy yas AC ElDoc Fill) mode line
-annoying, also add:
-
-```
-(elpy-clean-modeline)
-```
-
 
 ## Python side
 
