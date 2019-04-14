@@ -17,25 +17,19 @@ The default configuration asserts that elpy package loads in every emacs begin. 
 For those use cases it is recommended the following configuration thanks to @galaunay:
 
 ```
-(defun enable-elpy-once ()
-  (elpy-enable)
-  (advice-remove 'python-mode 'enable-elpy-once))
-(advice-add 'python-mode :before 'enable-elpy-once)
+(package-initialize)
+(advice-add 'python-mode :before 'elpy-enable)
 ```
 
 ## use-package configuration
 
-[use-package](https://github.com/jwiegley/use-package) is a very popular package that allows to use other peoples' configurations, group al package's configuration in a single place, autoload packages with (hooks, bind-keys, commands). A recommended configuration for elpy with use-packages may be:
+[use-package](https://github.com/jwiegley/use-package) is a very popular package that allows to use other peoples' configurations, group al package's configuration in a single place, autoload and autoinstall packages with (hooks, bind-keys, commands). A recommended configuration for elpy with use-packages may be:
 
 ```
-(use-package elpy 
-  :ensure t
+(use-package elpy :ensure t
   :defer t
   :init
-  (defun enable-elpy-once ()
-    (elpy-enable)
-    (advice-remove 'python-mode 'enable-elpy-once))
-  (advice-add 'python-mode :before 'enable-elpy-once))
+  (advice-add 'python-mode :before 'elpy-enable))
 ```
 
 # Elpy Config
