@@ -6,8 +6,6 @@
 traceback using `M-: (elpy-rpc "get_traceback")` and see if that
 provides further information.
 
-If you are using Rope, make sure you have version 0.9.4 installed.
-
 ## Q: Should I use Rope or Jedi?
 
 **A:** This is mostly a matter of personal taste.
