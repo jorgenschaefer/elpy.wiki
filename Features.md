@@ -32,3 +32,5 @@
 - **Test running**
   Run all your tests, the tests for the current module or just the
   current unit with a single keystroke.
+- **Debugging**
+  Add breakpoints at specific lines and run th python debugger on your script.
